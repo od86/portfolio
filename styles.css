@@ -4,30 +4,48 @@
   box-sizing: border-box;
 }
 
+:root {
+  --primary-green: rgb(89, 168, 36);
+  --primary-gray: #222222;
+  --secondary-gray: #141414;
+  --text-white: rgb(216, 216, 216);
+}
+
+.sidebar,
+.profile > a,
+.sidebar-links-container,
+.sidebar-links,
+#hero-section,
+.project,
+.project-info {
+  display: flex;
+  flex-direction: column;
+}
+
 body {
   display: flex;
+  background-color: var(--secondary-gray);
 }
 
 .sidebar {
-  /* height: 100%; */
-  /* position: sticky; */
+  height: 100%;
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
   gap: 48px;
   padding: 32px 48px;
-  background-color: #141414;
+  background-color: var(--secondary-gray);
 }
 
 .profile > a {
-  display: flex;
-  flex-direction: column;
   align-items: center;
   text-decoration: none;
 }
 
 .profile > a > h1 {
   font-size: 3rem;
-  color: rgb(228, 228, 228);
+  color: var(--text-white);
   font-family: cursive;
   align-self: center;
 }
@@ -39,7 +57,7 @@ body {
 
 .about-me {
   width: 344px;
-  color: rgb(216, 216, 216);
+  color: var(--text-white);
   font-family: 'Courier New', Courier, monospace;
   font-size: 1.3rem;
   text-align: center;
@@ -48,9 +66,7 @@ body {
 }
 
 .sidebar-links-container {
-  color: rgb(216, 216, 216);
-  display: flex;
-  flex-direction: column;
+  color: var(--text-white);
   gap: 16px;
   font-family: 'Courier New', Courier, monospace;
   margin-top: 16px;
@@ -61,14 +77,12 @@ body {
 }
 
 .sidebar-links {
-  display: flex;
-  flex-direction: column;
   gap: 24px;
   margin-left: 16px;
 }
 
 .sidebar-links > a {
-  color: rgb(89, 168, 36);
+  color: var(--primary-green);
   text-decoration: none;
   font-family: 'Courier New', Courier, monospace;
   letter-spacing: 4px;
@@ -83,10 +97,7 @@ body {
 
 #hero-section {
   width: 100vw;
-  /* min-height: 100vh; */
-  background-color: #222222;
-  display: flex;
-  flex-direction: column;
+  background-color: var(--primary-gray);
   align-items: center;
   gap: 32px;
   padding: 32px 64px;
@@ -95,7 +106,7 @@ body {
 #hero-section > h1 {
   font-family: 'Courier New', Courier, monospace;
   font-size: 3rem;
-  color: rgb(89, 168, 36);
+  color: var(--primary-green);
 }
 
 .projects {
@@ -108,26 +119,23 @@ body {
 .project {
   max-width: 416px;
   min-height: 650px;
-  background-color: #141414;
+  background-color: var(--secondary-gray);
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   height: min-content;
-  display: flex;
-  flex-direction: column;
   color: white;
 }
 
 .project > img {
-  width: 416px;
+  width: 100%;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 }
 
 .project-info {
-  display: flex;
-  flex-direction: column;
   gap: 24px;
   padding: 24px;
+  color: var(--text-white);
 }
 
 .project-info > h1 {
@@ -145,14 +153,35 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: rgb(89, 168, 36);
+  color: var(--primary-green);
   text-decoration: none;
   font-family: 'Courier New', Courier, monospace;
 }
 
 .project-info-links > a {
-  color: rgb(89, 168, 36);
+  color: var(--primary-green);
   text-decoration: none;
   font-family: 'Courier New', Courier, monospace;
   font-size: 1.3rem;
+}
+
+@media (max-width: 976px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    align-items: center;
+    position: relative;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  #hero-section {
+    padding: 64px 32px;
+  }
+
+  .projects {
+    justify-content: center;
+  }
 }
