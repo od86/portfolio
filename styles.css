@@ -158,6 +158,10 @@ body {
   font-family: 'Courier New', Courier, monospace;
 }
 
+.project-info-links:hover > a {
+  text-decoration: underline;
+}
+
 .project-info-links > a {
   color: var(--primary-green);
   text-decoration: none;
